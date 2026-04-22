@@ -49,12 +49,18 @@ public class BaseApiClient {
     private void setupResponseSpecification() {
         responseSpec = new ResponseSpecBuilder()
                 .expectContentType(ContentType.JSON)
+                .expectStatusCode(200)
                 .expectResponseTime(org.hamcrest.Matchers.lessThan((long)ApiConfig.DEFAULT_TIMEOUT))
                 .build();
     }
     
     protected ResponseSpecification getFlexibleResponseSpecification() {
         return new ResponseSpecBuilder()
+                .expectStatusCode(org.hamcrest.Matchers.anyOf(
+                    org.hamcrest.Matchers.is(200),
+                    org.hamcrest.Matchers.is(201),
+                    org.hamcrest.Matchers.is(204)
+                ))
                 .build();
     }
     
